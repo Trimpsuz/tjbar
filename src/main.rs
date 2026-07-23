@@ -206,13 +206,15 @@ fn main() {
     let end_date = start_date + Duration::days(args.service_length as i64);
     let today = Local::now().date_naive();
 
-    let (state, main_number): (&str, i64) = if today < start_date {
+    let (state, raw_main_number): (&str, i64) = if today < start_date {
         ("not-started", (start_date - today).num_days())
     } else if today > end_date {
         ("ended", (end_date - today).num_days()) // negative
     } else {
         ("in-service", (end_date - today).num_days())
     };
+
+    let main_number = raw_main_number -1;
 
     let icon = if args.hide_icon {
         String::new()
